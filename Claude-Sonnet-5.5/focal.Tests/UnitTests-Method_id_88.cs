@@ -1,0 +1,17 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_88Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestIntegerValueReturnsWithoutDecimals() { var original = System.Globalization.CultureInfo.CurrentCulture; System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture; try { double number = 123; int precision = 2; string result = Method_id_88.doubleToString(number, precision); Assert.Equal("123", result); } finally { System.Globalization.CultureInfo.CurrentCulture = original; } }
+[Fact] public void TestPrecisionLessThanDecimalDigitsTruncates() { var original = System.Globalization.CultureInfo.CurrentCulture; System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture; try { double number = 3.14159; int precision = 2; string result = Method_id_88.doubleToString(number, precision); Assert.Equal("3.14", result); } finally { System.Globalization.CultureInfo.CurrentCulture = original; } }
+[Fact] public void TestPrecisionGreaterThanDecimalDigitsPadsZeros() { var original = System.Globalization.CultureInfo.CurrentCulture; System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture; try { double number = 1.5; int precision = 3; string result = Method_id_88.doubleToString(number, precision); Assert.Equal("1.500", result); } finally { System.Globalization.CultureInfo.CurrentCulture = original; } }
+[Fact] public void TestPrecisionZeroReturnsSeparatorOnly() { var original = System.Globalization.CultureInfo.CurrentCulture; System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture; try { double number = 1.5; int precision = 0; string result = Method_id_88.doubleToString(number, precision); Assert.Equal("1.", result); } finally { System.Globalization.CultureInfo.CurrentCulture = original; } }
+[Fact] public void TestNegativeNumberKeepsSign() { var original = System.Globalization.CultureInfo.CurrentCulture; System.Globalization.CultureInfo.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture; try { double number = -2.5; int precision = 1; string result = Method_id_88.doubleToString(number, precision); Assert.Equal("-2.5", result); } finally { System.Globalization.CultureInfo.CurrentCulture = original; } }
+[Fact] public void TestCommaDecimalSeparatorPadsZeros() { var original = System.Globalization.CultureInfo.CurrentCulture; var culture = (System.Globalization.CultureInfo)System.Globalization.CultureInfo.InvariantCulture.Clone(); culture.NumberFormat.NumberDecimalSeparator = ","; System.Globalization.CultureInfo.CurrentCulture = culture; try { double number = 1.5; int precision = 3; string result = Method_id_88.doubleToString(number, precision); Assert.Equal("1,500", result); } finally { System.Globalization.CultureInfo.CurrentCulture = original; } }
+[Fact] public void TestCommaDecimalSeparatorTruncates() { var original = System.Globalization.CultureInfo.CurrentCulture; var culture = (System.Globalization.CultureInfo)System.Globalization.CultureInfo.InvariantCulture.Clone(); culture.NumberFormat.NumberDecimalSeparator = ","; System.Globalization.CultureInfo.CurrentCulture = culture; try { double number = 2.789; int precision = 1; string result = Method_id_88.doubleToString(number, precision); Assert.Equal("2,7", result); } finally { System.Globalization.CultureInfo.CurrentCulture = original; } }
+
+    }
+}

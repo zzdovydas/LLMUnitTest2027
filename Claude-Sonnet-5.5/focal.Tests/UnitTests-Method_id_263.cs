@@ -1,0 +1,17 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_263Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestBothEmptyStringsReturnsSingleCellMatrix() { var method = typeof(Method_id_263).GetMethod("CreateLevenshteinMatrix", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); var result = (int[,])method.Invoke(null, new object[] { "", "" }); Assert.Equal(1, result.GetLength(0)); Assert.Equal(1, result.GetLength(1)); Assert.Equal(0, result[0, 0]); }
+[Fact] public void TestFirstEmptySecondNonEmptyFillsFirstRow() { var method = typeof(Method_id_263).GetMethod("CreateLevenshteinMatrix", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); var result = (int[,])method.Invoke(null, new object[] { "", "abc" }); Assert.Equal(1, result.GetLength(0)); Assert.Equal(4, result.GetLength(1)); for (int j = 0; j <= 3; j++) { Assert.Equal(j, result[0, j]); } }
+[Fact] public void TestFirstNonEmptySecondEmptyFillsFirstColumn() { var method = typeof(Method_id_263).GetMethod("CreateLevenshteinMatrix", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); var result = (int[,])method.Invoke(null, new object[] { "abc", "" }); Assert.Equal(4, result.GetLength(0)); Assert.Equal(1, result.GetLength(1)); for (int i = 0; i <= 3; i++) { Assert.Equal(i, result[i, 0]); } }
+[Fact] public void TestNonEmptyStringsFillsFirstRowAndColumnAndLeavesInteriorZero() { var method = typeof(Method_id_263).GetMethod("CreateLevenshteinMatrix", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); var result = (int[,])method.Invoke(null, new object[] { "abc", "de" }); Assert.Equal(4, result.GetLength(0)); Assert.Equal(3, result.GetLength(1)); for (int i = 0; i <= 3; i++) { Assert.Equal(i, result[i, 0]); } for (int j = 0; j <= 2; j++) { Assert.Equal(j, result[0, j]); } for (int i = 1; i <= 3; i++) { for (int j = 1; j <= 2; j++) { Assert.Equal(0, result[i, j]); } } }
+[Theory] [InlineData("a", "a")] [InlineData("kitten", "sitting")] [InlineData("ab", "abcdef")] public void TestMatrixDimensionsMatchInputLengths(string one, string two) { var method = typeof(Method_id_263).GetMethod("CreateLevenshteinMatrix", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); var result = (int[,])method.Invoke(null, new object[] { one, two }); Assert.Equal(one.Length + 1, result.GetLength(0)); Assert.Equal(two.Length + 1, result.GetLength(1)); Assert.Equal(one.Length, result[one.Length, 0]); Assert.Equal(two.Length, result[0, two.Length]); }
+[Fact] public void TestNullFirstStringThrowsNullReferenceException() { var method = typeof(Method_id_263).GetMethod("CreateLevenshteinMatrix", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); var ex = Assert.Throws<System.Reflection.TargetInvocationException>(() => method.Invoke(null, new object[] { null, "abc" })); Assert.IsType<NullReferenceException>(ex.InnerException); }
+[Fact] public void TestNullSecondStringThrowsNullReferenceException() { var method = typeof(Method_id_263).GetMethod("CreateLevenshteinMatrix", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); var ex = Assert.Throws<System.Reflection.TargetInvocationException>(() => method.Invoke(null, new object[] { "abc", null })); Assert.IsType<NullReferenceException>(ex.InnerException); }
+
+    }
+}

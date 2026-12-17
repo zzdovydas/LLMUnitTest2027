@@ -1,0 +1,20 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_33Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestBubbleSortFirstWithSingleElement() { int[] array = new int[] { 5 }; using (var sw = new System.IO.StringWriter()) { Console.SetOut(sw); Method_id_33.BubbleSortFirst(array, 1); string result = sw.ToString(); Assert.Contains("your answer is:5/", result); Assert.Equal(5, array[0]); } }
+[Fact] public void TestBubbleSortFirstWithTwoElementsInOrder() { int[] array = new int[] { 1, 2 }; using (var sw = new System.IO.StringWriter()) { Console.SetOut(sw); Method_id_33.BubbleSortFirst(array, 2); string result = sw.ToString(); Assert.Contains("your answer is:1/2/", result); Assert.Equal(1, array[0]); Assert.Equal(2, array[1]); } }
+[Fact] public void TestBubbleSortFirstWithTwoElementsOutOfOrder() { int[] array = new int[] { 2, 1 }; using (var sw = new System.IO.StringWriter()) { Console.SetOut(sw); Method_id_33.BubbleSortFirst(array, 2); string result = sw.ToString(); Assert.Contains("your answer is:1/2/", result); Assert.Equal(1, array[0]); Assert.Equal(2, array[1]); } }
+[Fact] public void TestBubbleSortFirstWithMultipleElements() { int[] array = new int[] { 5, 2, 8, 1, 9 }; using (var sw = new System.IO.StringWriter()) { Console.SetOut(sw); Method_id_33.BubbleSortFirst(array, 5); string result = sw.ToString(); Assert.Contains("your answer is:1/2/5/8/9/", result); Assert.Equal(1, array[0]); Assert.Equal(2, array[1]); Assert.Equal(5, array[2]); Assert.Equal(8, array[3]); Assert.Equal(9, array[4]); } }
+[Fact] public void TestBubbleSortFirstWithDuplicateElements() { int[] array = new int[] { 3, 1, 3, 2, 1 }; using (var sw = new System.IO.StringWriter()) { Console.SetOut(sw); Method_id_33.BubbleSortFirst(array, 5); string result = sw.ToString(); Assert.Contains("your answer is:1/1/2/3/3/", result); Assert.Equal(1, array[0]); Assert.Equal(1, array[1]); Assert.Equal(2, array[2]); Assert.Equal(3, array[3]); Assert.Equal(3, array[4]); } }
+[Fact] public void TestBubbleSortFirstWithAllSameElements() { int[] array = new int[] { 7, 7, 7, 7 }; using (var sw = new System.IO.StringWriter()) { Console.SetOut(sw); Method_id_33.BubbleSortFirst(array, 4); string result = sw.ToString(); Assert.Contains("your answer is:7/7/7/7/", result); Assert.Equal(7, array[0]); Assert.Equal(7, array[1]); Assert.Equal(7, array[2]); Assert.Equal(7, array[3]); } }
+[Fact] public void TestBubbleSortFirstWithNegativeNumbers() { int[] array = new int[] { -5, 3, -1, 0, 2 }; using (var sw = new System.IO.StringWriter()) { Console.SetOut(sw); Method_id_33.BubbleSortFirst(array, 5); string result = sw.ToString(); Assert.Contains("your answer is:-5/-1/0/2/3/", result); Assert.Equal(-5, array[0]); Assert.Equal(-1, array[1]); Assert.Equal(0, array[2]); Assert.Equal(2, array[3]); Assert.Equal(3, array[4]); } }
+[Fact] public void TestBubbleSortFirstWithAlreadySortedArray() { int[] array = new int[] { 1, 2, 3, 4, 5 }; using (var sw = new System.IO.StringWriter()) { Console.SetOut(sw); Method_id_33.BubbleSortFirst(array, 5); string result = sw.ToString(); Assert.Contains("your answer is:1/2/3/4/5/", result); Assert.Equal(1, array[0]); Assert.Equal(2, array[1]); Assert.Equal(3, array[2]); Assert.Equal(4, array[3]); Assert.Equal(5, array[4]); } }
+[Fact] public void TestBubbleSortFirstWithReverseSortedArray() { int[] array = new int[] { 5, 4, 3, 2, 1 }; using (var sw = new System.IO.StringWriter()) { Console.SetOut(sw); Method_id_33.BubbleSortFirst(array, 5); string result = sw.ToString(); Assert.Contains("your answer is:1/2/3/4/5/", result); Assert.Equal(1, array[0]); Assert.Equal(2, array[1]); Assert.Equal(3, array[2]); Assert.Equal(4, array[3]); Assert.Equal(5, array[4]); } }
+[Fact] public void TestBubbleSortFirstWithThreeElements() { int[] array = new int[] { 3, 1, 2 }; using (var sw = new System.IO.StringWriter()) { Console.SetOut(sw); Method_id_33.BubbleSortFirst(array, 3); string result = sw.ToString(); Assert.Contains("your answer is:1/2/3/", result); Assert.Equal(1, array[0]); Assert.Equal(2, array[1]); Assert.Equal(3, array[2]); } }
+
+    }
+}

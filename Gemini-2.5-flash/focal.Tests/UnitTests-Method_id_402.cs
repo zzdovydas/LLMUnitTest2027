@@ -1,0 +1,20 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_402Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void CalcAnnualPercentageYieldReturnsCorrectValueForAnnualCompounding() { decimal statedAnnualInterestRate = 0.05m; decimal numberOfTimesCompounded = 1m; decimal expectedYield = 0.05m; decimal actualYield = Method_id_402.CalcAnnualPercentageYield(statedAnnualInterestRate, numberOfTimesCompounded); Assert.Equal(expectedYield, actualYield); }
+[Fact] public void CalcAnnualPercentageYieldReturnsCorrectValueForSemiannualCompounding() { decimal statedAnnualInterestRate = 0.05m; decimal numberOfTimesCompounded = 2m; decimal expectedYield = 0.050625m; decimal actualYield = Method_id_402.CalcAnnualPercentageYield(statedAnnualInterestRate, numberOfTimesCompounded); Assert.Equal(expectedYield, actualYield); }
+[Fact] public void CalcAnnualPercentageYieldReturnsCorrectValueForQuarterlyCompounding() { decimal statedAnnualInterestRate = 0.04m; decimal numberOfTimesCompounded = 4m; decimal expectedYield = (decimal)System.Math.Pow((double)(1m + (0.04m / 4m)), (double)4m) - 1m; decimal actualYield = Method_id_402.CalcAnnualPercentageYield(statedAnnualInterestRate, numberOfTimesCompounded); Assert.Equal(expectedYield, actualYield); }
+[Fact] public void CalcAnnualPercentageYieldReturnsCorrectValueForMonthlyCompounding() { decimal statedAnnualInterestRate = 0.06m; decimal numberOfTimesCompounded = 12m; decimal expectedYield = (decimal)System.Math.Pow((double)(1m + (0.06m / 12m)), (double)12m) - 1m; decimal actualYield = Method_id_402.CalcAnnualPercentageYield(statedAnnualInterestRate, numberOfTimesCompounded); Assert.Equal(expectedYield, actualYield); }
+[Fact] public void CalcAnnualPercentageYieldReturnsCorrectValueForDailyCompounding() { decimal statedAnnualInterestRate = 0.07m; decimal numberOfTimesCompounded = 365m; decimal expectedYield = (decimal)System.Math.Pow((double)(1m + (0.07m / 365m)), (double)365m) - 1m; decimal actualYield = Method_id_402.CalcAnnualPercentageYield(statedAnnualInterestRate, numberOfTimesCompounded); Assert.Equal(expectedYield, actualYield); }
+[Fact] public void CalcAnnualPercentageYieldReturnsZeroForZeroInterestRate() { decimal statedAnnualInterestRate = 0m; decimal numberOfTimesCompounded = 1m; decimal expectedYield = 0m; decimal actualYield = Method_id_402.CalcAnnualPercentageYield(statedAnnualInterestRate, numberOfTimesCompounded); Assert.Equal(expectedYield, actualYield); }
+[Fact] public void CalcAnnualPercentageYieldThrowsDivideByZeroExceptionForZeroCompounding() { decimal statedAnnualInterestRate = 0.05m; decimal numberOfTimesCompounded = 0m; Assert.Throws<System.DivideByZeroException>(() => Method_id_402.CalcAnnualPercentageYield(statedAnnualInterestRate, numberOfTimesCompounded)); }
+[Fact] public void CalcAnnualPercentageYieldReturnsCorrectValueForNegativeInterestRate() { decimal statedAnnualInterestRate = -0.05m; decimal numberOfTimesCompounded = 1m; decimal expectedYield = -0.05m; decimal actualYield = Method_id_402.CalcAnnualPercentageYield(statedAnnualInterestRate, numberOfTimesCompounded); Assert.Equal(expectedYield, actualYield); }
+[Fact] public void CalcAnnualPercentageYieldReturnsCorrectValueForNegativeCompoundingTimes() { decimal statedAnnualInterestRate = 0.05m; decimal numberOfTimesCompounded = -1m; decimal expectedYield = (decimal)System.Math.Pow((double)(1m + (0.05m / -1m)), (double)-1m) - 1m; decimal actualYield = Method_id_402.CalcAnnualPercentageYield(statedAnnualInterestRate, numberOfTimesCompounded); Assert.Equal(expectedYield, actualYield); }
+[Fact] public void CalcAnnualPercentageYieldReturnsCorrectValueForDecimalCompoundingTimes() { decimal statedAnnualInterestRate = 0.05m; decimal numberOfTimesCompounded = 2.5m; decimal expectedYield = (decimal)System.Math.Pow((double)(1m + (0.05m / 2.5m)), (double)2.5m) - 1m; decimal actualYield = Method_id_402.CalcAnnualPercentageYield(statedAnnualInterestRate, numberOfTimesCompounded); Assert.Equal(expectedYield, actualYield); }
+
+    }
+}

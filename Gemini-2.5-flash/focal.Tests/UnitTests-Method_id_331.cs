@@ -1,0 +1,16 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_331Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void GetNextNodeSelectsCorrectFirstNodeAndUpdatesArrays() { float[,] adjacencyMatrix = { { float.PositiveInfinity, 2.0f, 5.0f }, { 2.0f, float.PositiveInfinity, 1.0f }, { 5.0f, 1.0f, float.PositiveInfinity } }; float[] key = { 0.0f, 2.0f, 5.0f }; bool[] added = { true, false, false }; int[] parent = { -1, 0, 0 }; Method_id_331.GetNextNode(adjacencyMatrix, key, added, parent); bool[] expectedAdded = { true, true, false }; float[] expectedKey = { 0.0f, 2.0f, 1.0f }; int[] expectedParent = { -1, 0, 1 }; Assert.Equal(expectedAdded, added); Assert.Equal(expectedKey, key); Assert.Equal(expectedParent, parent); }
+[Fact] public void GetNextNodeHandlesSingleNodeGraph() { float[,] adjacencyMatrix = { { float.PositiveInfinity } }; float[] key = { 0.0f }; bool[] added = { false }; int[] parent = { -1 }; Method_id_331.GetNextNode(adjacencyMatrix, key, added, parent); bool[] expectedAdded = { true }; float[] expectedKey = { 0.0f }; int[] expectedParent = { -1 }; Assert.Equal(expectedAdded, added); Assert.Equal(expectedKey, key); Assert.Equal(expectedParent, parent); }
+[Fact] public void GetNextNodeThrowsWhenAllNodesAreAlreadyAdded() { float[,] adjacencyMatrix = { { 0.0f } }; float[] key = { 0.0f }; bool[] added = { true }; int[] parent = { -1 }; Assert.Throws<IndexOutOfRangeException>(() => Method_id_331.GetNextNode(adjacencyMatrix, key, added, parent)); }
+[Fact] public void GetNextNodeThrowsWhenNoReachableNodesToAddToMST() { float[,] adjacencyMatrix = { { float.PositiveInfinity, float.PositiveInfinity }, { float.PositiveInfinity, float.PositiveInfinity } }; float[] key = { 0.0f, float.PositiveInfinity }; bool[] added = { true, false }; int[] parent = { -1, 0 }; Assert.Throws<IndexOutOfRangeException>(() => Method_id_331.GetNextNode(adjacencyMatrix, key, added, parent)); }
+[Fact] public void GetNextNodePrioritizesLowerIndexOnTiedKeys() { float[,] adjacencyMatrix = { { float.PositiveInfinity, 5.0f, 5.0f }, { 5.0f, float.PositiveInfinity, 1.0f }, { 5.0f, 1.0f, float.PositiveInfinity } }; float[] key = { 0.0f, 5.0f, 5.0f }; bool[] added = { true, false, false }; int[] parent = { -1, 0, 0 }; Method_id_331.GetNextNode(adjacencyMatrix, key, added, parent); bool[] expectedAdded = { true, true, false }; float[] expectedKey = { 0.0f, 5.0f, 1.0f }; int[] expectedParent = { -1, 0, 1 }; Assert.Equal(expectedAdded, added); Assert.Equal(expectedKey, key); Assert.Equal(expectedParent, parent); }
+[Fact] public void GetNextNodeDoesNotUpdateAddedNodesOrLargerKeys() { float[,] adjacencyMatrix = { { float.PositiveInfinity, 2.0f, 5.0f, 10.0f }, { 2.0f, float.PositiveInfinity, 1.0f, 0.5f }, { 5.0f, 1.0f, float.PositiveInfinity, 8.0f }, { 10.0f, 0.5f, 8.0f, float.PositiveInfinity } }; float[] key = { 0.0f, 2.0f, 5.0f, 0.2f }; bool[] added = { true, false, false, false }; int[] parent = { -1, 0, 0, 0 }; Method_id_331.GetNextNode(adjacencyMatrix, key, added, parent); bool[] expectedAdded = { true, false, false, true }; float[] expectedKey = { 0.0f, 0.5f, 5.0f, 0.2f }; int[] expectedParent = { -1, 3, 0, 0 }; Assert.Equal(expectedAdded, added); Assert.Equal(expectedKey, key); Assert.Equal(expectedParent, parent); }
+
+    }
+}

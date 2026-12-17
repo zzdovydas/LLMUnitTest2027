@@ -1,0 +1,22 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_376Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] internal void TestBasicCombinationWithoutRepetition() { var n = new List<int> { 1, 2, 3 }; int r = 2; bool withRepetition = false; int k = 0; var prefix = new List<int>(); var prefixIndices = new HashSet<int>(); var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Equal(6, result.Count); }
+[Fact] internal void TestBasicCombinationWithRepetition() { var n = new List<int> { 1, 2, 3 }; int r = 2; bool withRepetition = true; int k = 0; var prefix = new List<int>(); var prefixIndices = new HashSet<int>(); var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Equal(9, result.Count); }
+[Fact] internal void TestEmptyList() { var n = new List<int>(); int r = 2; bool withRepetition = false; int k = 0; var prefix = new List<int>(); var prefixIndices = new HashSet<int>(); var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Empty(result); }
+[Fact] internal void TestREqualsZero() { var n = new List<int> { 1, 2, 3 }; int r = 0; bool withRepetition = false; int k = 0; var prefix = new List<int>(); var prefixIndices = new HashSet<int>(); var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Single(result); Assert.Empty(result[0]); }
+[Fact] internal void TestRGreaterThanListSize() { var n = new List<int> { 1, 2 }; int r = 5; bool withRepetition = false; int k = 0; var prefix = new List<int>(); var prefixIndices = new HashSet<int>(); var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Empty(result); }
+[Fact] internal void TestSingleElementList() { var n = new List<int> { 1 }; int r = 1; bool withRepetition = false; int k = 0; var prefix = new List<int>(); var prefixIndices = new HashSet<int>(); var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Single(result); Assert.Single(result[0]); Assert.Equal(1, result[0][0]); }
+[Fact] internal void TestKValueNotZero() { var n = new List<int> { 1, 2, 3, 4 }; int r = 2; bool withRepetition = false; int k = 2; var prefix = new List<int>(); var prefixIndices = new HashSet<int>(); var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Equal(3, result.Count); }
+[Fact] internal void TestPrefixAlreadyPopulated() { var n = new List<int> { 1, 2, 3 }; int r = 2; bool withRepetition = false; int k = 0; var prefix = new List<int> { 1 }; var prefixIndices = new HashSet<int> { 0 }; var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Equal(2, result.Count); }
+[Fact] internal void TestWithRepetitionSingleElement() { var n = new List<int> { 5 }; int r = 3; bool withRepetition = true; int k = 0; var prefix = new List<int>(); var prefixIndices = new HashSet<int>(); var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Single(result); Assert.Equal(3, result[0].Count); Assert.All(result[0], item => Assert.Equal(5, item)); }
+[Fact] internal void TestStringTypeList() { var n = new List<string> { "a", "b", "c" }; int r = 2; bool withRepetition = false; int k = 0; var prefix = new List<string>(); var prefixIndices = new HashSet<int>(); var result = new List<List<string>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Equal(6, result.Count); }
+[Fact] internal void TestREqualsListSize() { var n = new List<int> { 1, 2, 3 }; int r = 3; bool withRepetition = false; int k = 0; var prefix = new List<int>(); var prefixIndices = new HashSet<int>(); var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Equal(6, result.Count); }
+[Fact] internal void TestPrefixIndicesSkipsBranch() { var n = new List<int> { 1, 2, 3, 4 }; int r = 3; bool withRepetition = false; int k = 0; var prefix = new List<int> { 1, 2 }; var prefixIndices = new HashSet<int> { 0, 1 }; var result = new List<List<int>>(); Method_id_376.Recurse(n, r, withRepetition, k, prefix, prefixIndices, result); Assert.Equal(2, result.Count); }
+
+    }
+}

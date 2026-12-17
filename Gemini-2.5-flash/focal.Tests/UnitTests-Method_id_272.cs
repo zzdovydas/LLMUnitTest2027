@@ -1,0 +1,22 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_272Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact]public void TestIgnoreCaseTrueIndexGreaterThanBadChar(){string text = "ABC";int shift = 0;int index = 2;int[] badCharacterTable = new int[256];badCharacterTable['C'] = 1;bool ignoreCase = true;int expected = 1;int actual = Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase);Assert.Equal(expected, actual);}
+[Fact]public void TestIgnoreCaseTrueIndexLessThanOrEqualToBadChar(){string text = "ABC";int shift = 0;int index = 0;int[] badCharacterTable = new int[256];badCharacterTable['A'] = 5;bool ignoreCase = true;int expected = 1;int actual = Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase);Assert.Equal(expected, actual);}
+[Fact]public void TestIgnoreCaseFalseIndexGreaterThanBadChar(){string text = "ABC";int shift = 0;int index = 2;int[] badCharacterTable = new int[256];badCharacterTable['C'] = 1;bool ignoreCase = false;int expected = 1;int actual = Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase);Assert.Equal(expected, actual);}
+[Fact]public void TestIgnoreCaseFalseIndexLessThanOrEqualToBadChar(){string text = "ABC";int shift = 0;int index = 0;int[] badCharacterTable = new int[256];badCharacterTable['A'] = 5;bool ignoreCase = false;int expected = 1;int actual = Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase);Assert.Equal(expected, actual);}
+[Fact]public void TestIgnoreCaseTrueLowerCaseInputUsesUpperCaseTableEntry(){string text = "abc";int shift = 0;int index = 0;int[] badCharacterTable = new int[256];badCharacterTable['A'] = 2;badCharacterTable['a'] = 10;bool ignoreCase = true;int expected = 1;int actual = Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase);Assert.Equal(expected, actual);}
+[Fact]public void TestCharacterNotInBadCharacterTableReturnsMinimumShift(){string text = "ABC";int shift = 0;int index = 1;int[] badCharacterTable = new int[256];bool ignoreCase = true;int expected = 1;int actual = Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase);Assert.Equal(expected, actual);}
+[Fact]public void TestShiftPlusIndexOutOfBoundsThrowsIndexOutOfRangeException(){string text = "A";int shift = 0;int index = 1;int[] badCharacterTable = new int[256];bool ignoreCase = false;Assert.Throws<System.IndexOutOfRangeException>(() => Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase));}
+[Fact]public void TestNullBadCharacterTableThrowsNullReferenceException(){string text = "A";int shift = 0;int index = 0;int[] badCharacterTable = null;bool ignoreCase = false;Assert.Throws<System.NullReferenceException>(() => Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase));}
+[Fact]public void TestBadCharacterTableTooSmallForCharacterThrowsIndexOutOfRangeException(){string text = "Z";int shift = 0;int index = 0;int[] badCharacterTable = new int[10];bool ignoreCase = false;Assert.Throws<System.IndexOutOfRangeException>(() => Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase));}
+[Fact]public void TestEmptyTextStringThrowsIndexOutOfRangeException(){string text = "";int shift = 0;int index = 0;int[] badCharacterTable = new int[256];bool ignoreCase = false;Assert.Throws<System.IndexOutOfRangeException>(() => Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase));}
+[Fact]public void TestNegativeShiftAndPositiveIndexReturnsValidShift(){string text = "ABCD";int shift = -1;int index = 1;int[] badCharacterTable = new int[256];badCharacterTable['A'] = 0;bool ignoreCase = false;int expected = 0;int actual = Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase);Assert.Equal(expected, actual);}
+[Fact]public void TestLargeShiftAndIndexValues(){string text = new string('X', 1000);int shift = 500;int index = 499;int[] badCharacterTable = new int[256];badCharacterTable['X'] = 10;bool ignoreCase = false;int expected = 989;int actual = Method_id_272.ShiftPatternAfterBadCharacter(text, shift, index, badCharacterTable, ignoreCase);Assert.Equal(expected, actual);}
+
+    }
+}

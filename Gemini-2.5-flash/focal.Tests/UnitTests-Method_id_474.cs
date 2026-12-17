@@ -1,0 +1,16 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_474Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestDisplayGridWithNullGridThrowsNullReferenceException() { Method_id_474 instance = new Method_id_474(); int[,] grid = null; Xunit.Assert.Throws<System.NullReferenceException>(() => instance.DisplayGrid(grid)); }
+[Fact] public void TestDisplayGridWithEmptyGrid0x0() { Method_id_474 instance = new Method_id_474(); int[,] grid = new int[0, 0]; System.IO.TextWriter originalConsoleOut = System.Console.Out; System.IO.StringWriter stringWriter = new System.IO.StringWriter(); System.Console.SetOut(stringWriter); string expectedOutput = System.Environment.NewLine + System.Environment.NewLine; try { instance.DisplayGrid(grid); Xunit.Assert.Equal(expectedOutput, stringWriter.ToString()); } finally { System.Console.SetOut(originalConsoleOut); } }
+[Fact] public void TestDisplayGridWithZeroRowsGrid() { Method_id_474 instance = new Method_id_474(); int[,] grid = new int[0, 5]; System.IO.TextWriter originalConsoleOut = System.Console.Out; System.IO.StringWriter stringWriter = new System.IO.StringWriter(); System.Console.SetOut(stringWriter); string expectedOutput = System.Environment.NewLine + System.Environment.NewLine; try { instance.DisplayGrid(grid); Xunit.Assert.Equal(expectedOutput, stringWriter.ToString()); } finally { System.Console.SetOut(originalConsoleOut); } }
+[Fact] public void TestDisplayGridWithZeroColumnsGrid() { Method_id_474 instance = new Method_id_474(); int[,] grid = new int[3, 0]; System.IO.TextWriter originalConsoleOut = System.Console.Out; System.IO.StringWriter stringWriter = new System.IO.StringWriter(); System.Console.SetOut(stringWriter); string expectedOutput = System.Environment.NewLine; for (int i = 0; i < 3; i++) { expectedOutput += System.Environment.NewLine; } expectedOutput += System.Environment.NewLine; try { instance.DisplayGrid(grid); Xunit.Assert.Equal(expectedOutput, stringWriter.ToString()); } finally { System.Console.SetOut(originalConsoleOut); } }
+[Fact] public void TestDisplayGridWithSingleElementGrid() { Method_id_474 instance = new Method_id_474(); int[,] grid = { { 42 } }; System.IO.TextWriter originalConsoleOut = System.Console.Out; System.IO.StringWriter stringWriter = new System.IO.StringWriter(); System.Console.SetOut(stringWriter); string expectedOutput = System.Environment.NewLine + "42 " + System.Environment.NewLine + System.Environment.NewLine; try { instance.DisplayGrid(grid); Xunit.Assert.Equal(expectedOutput, stringWriter.ToString()); } finally { System.Console.SetOut(originalConsoleOut); } }
+[Fact] public void TestDisplayGridWithTypicalGrid() { Method_id_474 instance = new Method_id_474(); int[,] grid = { { 1, 2, 3 }, { 4, 5, 6 } }; System.IO.TextWriter originalConsoleOut = System.Console.Out; System.IO.StringWriter stringWriter = new System.IO.StringWriter(); System.Console.SetOut(stringWriter); string expectedOutput = System.Environment.NewLine + "1 2 3 " + System.Environment.NewLine + "4 5 6 " + System.Environment.NewLine + System.Environment.NewLine; try { instance.DisplayGrid(grid); Xunit.Assert.Equal(expectedOutput, stringWriter.ToString()); } finally { System.Console.SetOut(originalConsoleOut); } }
+
+    }
+}

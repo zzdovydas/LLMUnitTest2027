@@ -1,0 +1,22 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_326Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestErrorTermWrapperErrorZeroThrowsArgumentException() { double x = 1.0; double error = 0.0; Func<double, int, double> term = (val, i) => val / (i + 1); var exception = Assert.Throws<ArgumentException>(() => Method_id_326.ErrorTermWrapper(x, error, term)); Assert.Equal("Error value is not on interval (0.0; 1.0).", exception.Message); }
+[Fact] public void TestErrorTermWrapperErrorNegativeThrowsArgumentException() { double x = 1.0; double error = -0.1; Func<double, int, double> term = (val, i) => val / (i + 1); var exception = Assert.Throws<ArgumentException>(() => Method_id_326.ErrorTermWrapper(x, error, term)); Assert.Equal("Error value is not on interval (0.0; 1.0).", exception.Message); }
+[Fact] public void TestErrorTermWrapperErrorOneThrowsArgumentException() { double x = 1.0; double error = 1.0; Func<double, int, double> term = (val, i) => val / (i + 1); var exception = Assert.Throws<ArgumentException>(() => Method_id_326.ErrorTermWrapper(x, error, term)); Assert.Equal("Error value is not on interval (0.0; 1.0).", exception.Message); }
+[Fact] public void TestErrorTermWrapperErrorGreaterThanOneThrowsArgumentException() { double x = 1.0; double error = 1.1; Func<double, int, double> term = (val, i) => val / (i + 1); var exception = Assert.Throws<ArgumentException>(() => Method_id_326.ErrorTermWrapper(x, error, term)); Assert.Equal("Error value is not on interval (0.0; 1.0).", exception.Message); }
+[Fact] public void TestErrorTermWrapperSingleIterationExpectedZero() { double x = 5.0; double error = 0.01; Func<double, int, double> term = (val, i) => 0.005; double expected = 0.0; double actual = Method_id_326.ErrorTermWrapper(x, error, term); Assert.Equal(expected, actual, 8); }
+[Fact] public void TestErrorTermWrapperMultipleIterationsPositiveTerms() { double x = 1.0; double error = 0.01; var terms = new List<double> { 0.1, 0.05, 0.005 }; Func<double, int, double> term = (val, i) => i < terms.Count ? terms[i] : 0.0001; double expected = 0.0 + 0.1 + 0.05; double actual = Method_id_326.ErrorTermWrapper(x, error, term); Assert.Equal(expected, actual, 8); }
+[Fact] public void TestErrorTermWrapperMultipleIterationsNegativeTerms() { double x = 1.0; double error = 0.01; var terms = new List<double> { -0.1, -0.005 }; Func<double, int, double> term = (val, i) => i < terms.Count ? terms[i] : 0.0001; double expected = 0.0 + (-0.1); double actual = Method_id_326.ErrorTermWrapper(x, error, term); Assert.Equal(expected, actual, 8); }
+[Fact] public void TestErrorTermWrapperMultipleIterationsMixedTerms() { double x = 1.0; double error = 0.01; var terms = new List<double> { 0.1, -0.05, 0.005 }; Func<double, int, double> term = (val, i) => i < terms.Count ? terms[i] : 0.0001; double expected = 0.0 + 0.1 + (-0.05); double actual = Method_id_326.ErrorTermWrapper(x, error, term); Assert.Equal(expected, actual, 8); }
+[Fact] public void TestErrorTermWrapperTermAlwaysZeroReturnsZero() { double x = 10.0; double error = 0.5; Func<double, int, double> term = (val, i) => 0.0; double expected = 0.0; double actual = Method_id_326.ErrorTermWrapper(x, error, term); Assert.Equal(expected, actual, 8); }
+[Fact] public void TestErrorTermWrapperLargeXValue() { double x = 1000000.0; double error = 0.0001; var terms = new List<double> { 10.0, 5.0, 0.00005 }; Func<double, int, double> termFunc = (val, i) => i < terms.Count ? terms[i] : 0.000001; double expected = 0.0 + 10.0 + 5.0; double actual = Method_id_326.ErrorTermWrapper(x, error, termFunc); Assert.Equal(expected, actual, 8); }
+[Fact] public void TestErrorTermWrapperSmallXValue() { double x = 0.000001; double error = 0.001; var terms = new List<double> { 0.005, 0.0005 }; Func<double, int, double> termFunc = (val, i) => i < terms.Count ? terms[i] : 0.000001; double expected = 0.0 + 0.005; double actual = Method_id_326.ErrorTermWrapper(x, error, termFunc); Assert.Equal(expected, actual, 8); }
+[Fact] public void TestErrorTermWrapperZeroXValue() { double x = 0.0; double error = 0.001; var terms = new List<double> { 0.005, 0.0005 }; Func<double, int, double> termFunc = (val, i) => i < terms.Count ? terms[i] : 0.000001; double expected = 0.0 + 0.005; double actual = Method_id_326.ErrorTermWrapper(x, error, termFunc); Assert.Equal(expected, actual, 8); }
+
+    }
+}

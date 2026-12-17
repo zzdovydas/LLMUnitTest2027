@@ -1,0 +1,11 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_163Tests
+    {
+        // Generated tests will be inserted below.
+public static class MockConsoleForTesting { private static Queue<ConsoleKeyInfo> simulatedKeys; private static TextWriter originalConsoleOut; private static TextReader originalConsoleIn; public delegate ConsoleKeyInfo ReadKeyDelegate(bool intercept); public static ReadKeyDelegate ReadKeyReplacement; public static void SetSimulatedKeys(Queue<ConsoleKeyInfo> keys) { simulatedKeys = keys; originalConsoleOut = Console.Out; Console.SetOut(new StringWriter()); originalConsoleIn = Console.In; Console.SetIn(new StringReader("")); ReadKeyReplacement = (intercept) => { if (simulatedKeys.Any()) return simulatedKeys.Dequeue(); throw new InvalidOperationException("No more simulated keys available. Test setup error or infinite loop."); }; System.Reflection.MethodInfo consoleReadKey = typeof(Console).GetMethod("ReadKey", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static, null, new Type[] { typeof(bool) }, null); if (consoleReadKey != null) { System.Reflection.FieldInfo implField = typeof(Console).GetField("s_ReadKeyDelegate", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); if (implField != null) { implField.SetValue(null, ReadKeyReplacement); } else { throw new InvalidOperationException("Could not find s_ReadKeyDelegate field. Console.ReadKey mocking might not work on this platform/runtime."); } } } public static void Reset() { if (originalConsoleOut != null) Console.SetOut(originalConsoleOut); if (originalConsoleIn != null) Console.SetIn(originalConsoleIn); ReadKeyReplacement = null; simulatedKeys = null; System.Reflection.MethodInfo consoleReadKey = typeof(Console).GetMethod("ReadKey", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static, null, new Type[] { typeof(bool) }, null); if (consoleReadKey != null) { System.Reflection.FieldInfo implField = typeof(Console).GetField("s_ReadKeyDelegate", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static); if (implField != null) { implField.SetValue(null, consoleReadKey.CreateDelegate(typeof(ReadKeyDelegate))); } } } }
+
+    }
+}

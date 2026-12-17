@@ -1,0 +1,26 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_372Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestNullSourceNumberReturnsEmptyString() { string srcNumber = null; string srcBaseChars = "01"; string dstBaseChars = "01"; int maxPrecision = 5; var result = Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision); Assert.Equal(string.Empty, result); }
+[Fact] public void TestEmptySourceNumberReturnsEmptyString() { string srcNumber = string.Empty; string srcBaseChars = "01"; string dstBaseChars = "01"; int maxPrecision = 5; var result = Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision); Assert.Equal(string.Empty, result); }
+[Fact] public void TestEmptySourceBaseThrowsException() { string srcNumber = "1"; string srcBaseChars = string.Empty; string dstBaseChars = "01"; int maxPrecision = 3; var exception = Assert.Throws<Exception>(() => Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision)); Assert.Equal("Invalid source base length.", exception.Message); }
+[Fact] public void TestSingleCharacterSourceBaseThrowsException() { string srcNumber = "1"; string srcBaseChars = "0"; string dstBaseChars = "01"; int maxPrecision = 3; var exception = Assert.Throws<Exception>(() => Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision)); Assert.Equal("Invalid source base length.", exception.Message); }
+[Fact] public void TestEmptyDestinationBaseThrowsException() { string srcNumber = "1"; string srcBaseChars = "01"; string dstBaseChars = string.Empty; int maxPrecision = 3; var exception = Assert.Throws<Exception>(() => Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision)); Assert.Equal("Invalid destination base length.", exception.Message); }
+[Fact] public void TestSingleCharacterDestinationBaseThrowsException() { string srcNumber = "1"; string srcBaseChars = "01"; string dstBaseChars = "0"; int maxPrecision = 3; var exception = Assert.Throws<Exception>(() => Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision)); Assert.Equal("Invalid destination base length.", exception.Message); }
+[Fact] public void TestZeroFractionReturnsEmptyString() { string srcNumber = "0"; string srcBaseChars = "01"; string dstBaseChars = "01"; int maxPrecision = 5; var result = Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision); Assert.Equal(string.Empty, result); }
+[Fact] public void TestZeroPrecisionReturnsEmptyString() { string srcNumber = "1"; string srcBaseChars = "01"; string dstBaseChars = "01"; int maxPrecision = 0; var result = Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision); Assert.Equal(string.Empty, result); }
+[Fact] public void TestFiniteBinaryFractionReturnsOne() { string srcNumber = "1"; string srcBaseChars = "01"; string dstBaseChars = "01"; int maxPrecision = 3; var result = Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision); Assert.Equal("1", result); }
+[Fact] public void TestRepeatingBinaryFractionStopsAtMaximumPrecision() { string srcNumber = "1"; string srcBaseChars = "0123456789"; string dstBaseChars = "01"; int maxPrecision = 4; var result = Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision); Assert.Equal("0001", result); }
+[Fact] public void TestDestinationBaseUsesCorrectDigit() { string srcNumber = "1"; string srcBaseChars = "01"; string dstBaseChars = "0123"; int maxPrecision = 2; var result = Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision); Assert.Equal("2", result); }
+[Fact] public void TestMultipleSourceDigitsConvertCorrectly() { string srcNumber = "101"; string srcBaseChars = "01"; string dstBaseChars = "0123456789"; int maxPrecision = 3; var result = Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision); Assert.Equal("625", result); }
+[Fact] public void TestNegativePrecisionReturnsEmptyString() { string srcNumber = "1"; string srcBaseChars = "01"; string dstBaseChars = "01"; int maxPrecision = -1; var result = Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision); Assert.Equal(string.Empty, result); }
+[Fact] public void TestNullSourceBaseThrowsNullReferenceException() { string srcNumber = "1"; string srcBaseChars = null; string dstBaseChars = "01"; int maxPrecision = 1; Assert.Throws<NullReferenceException>(() => Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision)); }
+[Fact] public void TestNullDestinationBaseThrowsNullReferenceException() { string srcNumber = "1"; string srcBaseChars = "01"; string dstBaseChars = null; int maxPrecision = 1; Assert.Throws<NullReferenceException>(() => Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision)); }
+[Fact] public void TestUnsupportedSourceDigitThrowsIndexOutOfRangeException() { string srcNumber = "2"; string srcBaseChars = "01"; string dstBaseChars = "01"; int maxPrecision = 1; Assert.Throws<IndexOutOfRangeException>(() => Method_id_372.ConvertFraction(srcNumber, srcBaseChars, dstBaseChars, maxPrecision)); }
+
+    }
+}

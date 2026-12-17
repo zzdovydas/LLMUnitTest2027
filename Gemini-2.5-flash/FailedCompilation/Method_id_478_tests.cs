@@ -1,0 +1,17 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_478Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void CheckingBlocksPlusSizeNorthReturnsFalseWhenEndpointIsNegative() { ArrangeMethod_id_478 instance = new Method_id_478(); string[,] matrix = new string[1,1]; int row = 5; int column = 0; int endpoint = -1; int size = 3; int count = 0; int starpoint = 0; bool expected = false; Act bool actual = instance.CheckingBlocksPlusSizeNorth(matrix, row, column, endpoint, size, count, starpoint); Assert Assert.Equal(expected, actual); }
+[Fact] public void CheckingBlocksPlusSizeNorthReturnsFalseWhenRowIsZeroLeadingToNegativeStarpoint() { ArrangeMethod_id_478 instance = new Method_id_478(); string[,] matrix = new string[1,1]; int row = 0; int column = 0; int endpoint = 0; int size = 3; int count = 0; int starpoint = 0; bool expected = false; Act bool actual = instance.CheckingBlocksPlusSizeNorth(matrix, row, column, endpoint, size, count, starpoint); Assert Assert.Equal(expected, actual); }
+[Fact] public void CheckingBlocksPlusSizeNorthReturnsFalseWhenStarpointIsLessThanEndpointInitially() { ArrangeMethod_id_478 instance = new Method_id_478(); string[,] matrix = new string[4,1]; int row = 2; int column = 0; int endpoint = 3; int size = 3; int count = 0; int starpoint = 0; bool expected = false; Act bool actual = instance.CheckingBlocksPlusSizeNorth(matrix, row, column, endpoint, size, count, starpoint); Assert Assert.Equal(expected, actual); }
+[Fact] public void CheckingBlocksPlusSizeNorthReturnsTrueWhenAllGsAndCountEqualsSize() { ArrangeMethod_id_478 instance = new Method_id_478(); string[,] matrix = new string[5,1]; matrix[4,0] = "G"; matrix[3,0] = "G"; matrix[2,0] = "G"; int row = 5; int column = 0; int endpoint = 2; int size = 3; int count = 0; int starpoint = 0; bool expected = true; Act bool actual = instance.CheckingBlocksPlusSizeNorth(matrix, row, column, endpoint, size, count, starpoint); Assert Assert.Equal(expected, actual); }
+[Fact] public void CheckingBlocksPlusSizeNorthReturnsFalseWhenNonGFoundBreakingLoop() { ArrangeMethod_id_478 instance = new Method_id_478(); string[,] matrix = new string[5,1]; matrix[4,0] = "G"; matrix[3,0] = "X"; matrix[2,0] = "G"; int row = 5; int column = 0; int endpoint = 1; int size = 3; int count = 0; int starpoint = 0; bool expected = false; Act bool actual = instance.CheckingBlocksPlusSizeNorth(matrix, row, column, endpoint, size, count, starpoint); Assert Assert.Equal(expected, actual); }
+[Fact] public void CheckingBlocksPlusSizeNorthReturnsFalseWhenAllGsButCountLessThanSize() { ArrangeMethod_id_478 instance = new Method_id_478(); string[,] matrix = new string[5,1]; matrix[4,0] = "G"; matrix[3,0] = "G"; int row = 5; int column = 0; int endpoint = 3; int size = 5; int count = 0; int starpoint = 0; bool expected = false; Act bool actual = instance.CheckingBlocksPlusSizeNorth(matrix, row, column, endpoint, size, count, starpoint); Assert Assert.Equal(expected, actual); }
+[Fact] public void CheckingBlocksPlusSizeNorthReturnsFalseWhenNoGsAndCountLessThanSize() { ArrangeMethod_id_478 instance = new Method_id_478(); string[,] matrix = new string[5,1]; matrix[4,0] = "X"; int row = 5; int column = 0; int endpoint = 2; int size = 3; int count = 0; int starpoint = 0; bool expected = false; Act bool actual = instance.CheckingBlocksPlusSizeNorth(matrix, row, column, endpoint, size, count, starpoint); Assert Assert.Equal(expected, actual); }
+
+    }
+}

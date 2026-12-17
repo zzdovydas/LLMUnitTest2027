@@ -1,0 +1,16 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_488Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestEmptyChaptersReturnsEmptyPages() { var instance = new Method_id_488(); var pagesWithProblems = new System.Collections.Generic.List<System.Collections.Generic.List<int>>(); var maxProblemsPerPage = 3; var problemsPerChapter = new int[0]; instance.AddingProblemsToEachPage(pagesWithProblems, maxProblemsPerPage, problemsPerChapter); Assert.Empty(pagesWithProblems); }
+[Fact] public void TestChapterWithZeroProblemsReturnsEmptyPages() { var instance = new Method_id_488(); var pagesWithProblems = new System.Collections.Generic.List<System.Collections.Generic.List<int>>(); var maxProblemsPerPage = 3; var problemsPerChapter = new int[] { 0 }; instance.AddingProblemsToEachPage(pagesWithProblems, maxProblemsPerPage, problemsPerChapter); Assert.Empty(pagesWithProblems); }
+[Fact] public void TestChapterWithFewerProblemsThanMaxReturnsOnePage() { var instance = new Method_id_488(); var pagesWithProblems = new System.Collections.Generic.List<System.Collections.Generic.List<int>>(); var maxProblemsPerPage = 5; var problemsPerChapter = new int[] { 3 }; instance.AddingProblemsToEachPage(pagesWithProblems, maxProblemsPerPage, problemsPerChapter); Assert.Single(pagesWithProblems); Assert.Equal(new System.Collections.Generic.List<int> { 1, 2, 3 }, pagesWithProblems[0]); }
+[Fact] public void TestChapterWithProblemsEqualToMaxReturnsOnePage() { var instance = new Method_id_488(); var pagesWithProblems = new System.Collections.Generic.List<System.Collections.Generic.List<int>>(); var maxProblemsPerPage = 3; var problemsPerChapter = new int[] { 3 }; instance.AddingProblemsToEachPage(pagesWithProblems, maxProblemsPerPage, problemsPerChapter); Assert.Single(pagesWithProblems); Assert.Equal(new System.Collections.Generic.List<int> { 1, 2, 3 }, pagesWithProblems[0]); }
+[Fact] public void TestChapterWithProblemsPerfectlyDivisibleReturnsMultiplePages() { var instance = new Method_id_488(); var pagesWithProblems = new System.Collections.Generic.List<System.Collections.Generic.List<int>>(); var maxProblemsPerPage = 2; var problemsPerChapter = new int[] { 4 }; instance.AddingProblemsToEachPage(pagesWithProblems, maxProblemsPerPage, problemsPerChapter); Assert.Equal(2, pagesWithProblems.Count); Assert.Equal(new System.Collections.Generic.List<int> { 1, 2 }, pagesWithProblems[0]); Assert.Equal(new System.Collections.Generic.List<int> { 3, 4 }, pagesWithProblems[1]); }
+[Fact] public void TestMultipleChaptersWithVariousProblemCountsReturnsCorrectPages() { var instance = new Method_id_488(); var pagesWithProblems = new System.Collections.Generic.List<System.Collections.Generic.List<int>>(); var maxProblemsPerPage = 3; var problemsPerChapter = new int[] { 4, 0, 3, 1 }; instance.AddingProblemsToEachPage(pagesWithProblems, maxProblemsPerPage, problemsPerChapter); Assert.Equal(4, pagesWithProblems.Count); Assert.Equal(new System.Collections.Generic.List<int> { 1, 2, 3 }, pagesWithProblems[0]); Assert.Equal(new System.Collections.Generic.List<int> { 4 }, pagesWithProblems[1]); Assert.Equal(new System.Collections.Generic.List<int> { 1, 2, 3 }, pagesWithProblems[2]); Assert.Equal(new System.Collections.Generic.List<int> { 1 }, pagesWithProblems[3]); }
+
+    }
+}

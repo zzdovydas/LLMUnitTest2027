@@ -1,0 +1,15 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_145Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestInputMatrixManualInput() { var originalIn = Console.In; var originalOut = Console.Out; try { int[,] matrix = new int[2, 2]; string input = "0" + Environment.NewLine + "1" + Environment.NewLine + "2" + Environment.NewLine + "3" + Environment.NewLine + "4" + Environment.NewLine; using (var stringReader = new System.IO.StringReader(input)) using (var stringWriter = new System.IO.StringWriter()) { Console.SetIn(stringReader); Console.SetOut(stringWriter); Method_id_145.InputMatrix(ref matrix); Assert.Equal(1, matrix[0, 0]); Assert.Equal(2, matrix[0, 1]); Assert.Equal(3, matrix[1, 0]); Assert.Equal(4, matrix[1, 1]); } } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestInputMatrixRandomInput() { var originalIn = Console.In; var originalOut = Console.Out; try { int[,] matrix = new int[2, 2]; string input = "1" + Environment.NewLine; using (var stringReader = new System.IO.StringReader(input)) using (var stringWriter = new System.IO.StringWriter()) { Console.SetIn(stringReader); Console.SetOut(stringWriter); Method_id_145.InputMatrix(ref matrix); Assert.True(matrix[0, 0] >= -9 && matrix[0, 0] <= 9); Assert.True(matrix[0, 1] >= -9 && matrix[0, 1] <= 9); Assert.True(matrix[1, 0] >= -9 && matrix[1, 0] <= 9); Assert.True(matrix[1, 1] >= -9 && matrix[1, 1] <= 9); } } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestInputMatrixEmptyMatrixManual() { var originalIn = Console.In; var originalOut = Console.Out; try { int[,] matrix = new int[0, 0]; string input = "0" + Environment.NewLine; using (var stringReader = new System.IO.StringReader(input)) using (var stringWriter = new System.IO.StringWriter()) { Console.SetIn(stringReader); Console.SetOut(stringWriter); Method_id_145.InputMatrix(ref matrix); Assert.Equal(0, matrix.Length); } } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestInputMatrixEmptyMatrixRandom() { var originalIn = Console.In; var originalOut = Console.Out; try { int[,] matrix = new int[0, 0]; string input = "1" + Environment.NewLine; using (var stringReader = new System.IO.StringReader(input)) using (var stringWriter = new System.IO.StringWriter()) { Console.SetIn(stringReader); Console.SetOut(stringWriter); Method_id_145.InputMatrix(ref matrix); Assert.Equal(0, matrix.Length); } } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestInputMatrixThrowsFormatExceptionOnInvalidChoice() { var originalIn = Console.In; var originalOut = Console.Out; try { int[,] matrix = new int[2, 2]; string input = "invalid_choice" + Environment.NewLine; using (var stringReader = new System.IO.StringReader(input)) using (var stringWriter = new System.IO.StringWriter()) { Console.SetIn(stringReader); Console.SetOut(stringWriter); Assert.Throws<System.FormatException>(() => Method_id_145.InputMatrix(ref matrix)); } } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+
+    }
+}

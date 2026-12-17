@@ -1,0 +1,19 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_164Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestDrawBoardWithOneByOneBoard() { var board = new string[] { "X" }; var originalOut = System.Console.Out; var writer = new System.IO.StringWriter(); System.Console.SetOut(writer); Method_id_164.DrawBoard(board); System.Console.SetOut(originalOut); var output = writer.ToString(); Assert.Contains(" X ", output); }
+[Fact] public void TestDrawBoardWithTwoByTwoBoard() { var board = new string[] { "X", "O", "X", "O" }; var originalOut = System.Console.Out; var writer = new System.IO.StringWriter(); System.Console.SetOut(writer); Method_id_164.DrawBoard(board); System.Console.SetOut(originalOut); var output = writer.ToString(); Assert.Contains(" X ", output); Assert.Contains(" O ", output); Assert.Contains("---", output); Assert.Contains("|", output); }
+[Fact] public void TestDrawBoardWithThreeByThreeBoard() { var board = new string[] { "X", "O", "X", "O", "X", "O", "X", "O", "X" }; var originalOut = System.Console.Out; var writer = new System.IO.StringWriter(); System.Console.SetOut(writer); Method_id_164.DrawBoard(board); System.Console.SetOut(originalOut); var output = writer.ToString(); Assert.Contains(" X ", output); Assert.Contains(" O ", output); Assert.Contains("---", output); }
+[Fact] public void TestDrawBoardWithNullElementInBoard() { var board = new string[] { "X", null, "O", "X" }; var originalOut = System.Console.Out; var writer = new System.IO.StringWriter(); System.Console.SetOut(writer); Method_id_164.DrawBoard(board); System.Console.SetOut(originalOut); var output = writer.ToString(); Assert.Contains(" X ", output); Assert.Contains(" O ", output); }
+[Fact] public void TestDrawBoardWithMultiCharacterString() { var board = new string[] { "XX", "O", "X", "O" }; var originalOut = System.Console.Out; var originalColor = System.Console.ForegroundColor; var writer = new System.IO.StringWriter(); System.Console.SetOut(writer); Method_id_164.DrawBoard(board); System.Console.SetOut(originalOut); var output = writer.ToString(); Assert.Contains(" X ", output); Assert.Contains(" O ", output); }
+[Fact] public void TestDrawBoardWithFourByFourBoard() { var board = new string[] { "X", "O", "X", "O", "O", "X", "O", "X", "X", "O", "X", "O", "O", "X", "O", "X" }; var originalOut = System.Console.Out; var writer = new System.IO.StringWriter(); System.Console.SetOut(writer); Method_id_164.DrawBoard(board); System.Console.SetOut(originalOut); var output = writer.ToString(); Assert.Contains(" X ", output); Assert.Contains(" O ", output); Assert.Contains("---", output); Assert.Contains("|", output); }
+[Fact] public void TestDrawBoardWithEmptyStrings() { var board = new string[] { "", "O", "X", "" }; var originalOut = System.Console.Out; var writer = new System.IO.StringWriter(); System.Console.SetOut(writer); Method_id_164.DrawBoard(board); System.Console.SetOut(originalOut); var output = writer.ToString(); Assert.Contains(" O ", output); Assert.Contains(" X ", output); }
+[Fact] public void TestDrawBoardFirstRowNoSeparator() { var board = new string[] { "A", "B", "C", "D" }; var originalOut = System.Console.Out; var writer = new System.IO.StringWriter(); System.Console.SetOut(writer); Method_id_164.DrawBoard(board); System.Console.SetOut(originalOut); var output = writer.ToString(); var lines = output.Split(new[] { System.Environment.NewLine }, System.StringSplitOptions.None); var firstContentLine = lines.FirstOrDefault(l => l.Contains(" A ")); Assert.NotNull(firstContentLine); }
+[Fact] public void TestDrawBoardColumnSeparatorNotInFirstColumn() { var board = new string[] { "A", "B", "C", "D" }; var originalOut = System.Console.Out; var writer = new System.IO.StringWriter(); System.Console.SetOut(writer); Method_id_164.DrawBoard(board); System.Console.SetOut(originalOut); var output = writer.ToString(); Assert.Contains(" A | B ", output); }
+
+    }
+}

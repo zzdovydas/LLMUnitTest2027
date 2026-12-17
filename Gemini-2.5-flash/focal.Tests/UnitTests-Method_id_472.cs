@@ -1,0 +1,17 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_472Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void GenerateCoordinatesReturnsEmptyArrayForZeroRows() { var instance = new Method_id_472(); int row = 0; int[,] expected = new int[0, 2]; int[,] actual = instance.GenerateCoordinates(row); Assert.NotNull(actual); Assert.Equal(expected.GetLength(0), actual.GetLength(0)); Assert.Equal(expected.GetLength(1), actual.GetLength(1)); }
+[Fact] public void GenerateCoordinatesHandlesSingleValidRow() { var originalConsoleIn = Console.In; try { var stringReader = new StringReader("10 20"); Console.SetIn(stringReader); var instance = new Method_id_472(); int row = 1; int[,] expected = { { 10, 20 } }; int[,] actual = instance.GenerateCoordinates(row); Assert.NotNull(actual); Assert.Equal(expected.GetLength(0), actual.GetLength(0)); Assert.Equal(expected.GetLength(1), actual.GetLength(1)); Assert.Equal(expected[0, 0], actual[0, 0]); Assert.Equal(expected[0, 1], actual[0, 1]); } finally { Console.SetIn(originalConsoleIn); } }
+[Fact] public void GenerateCoordinatesHandlesMultipleValidRows() { var originalConsoleIn = Console.In; try { var stringReader = new StringReader("1 2\n3 4\n5 6"); Console.SetIn(stringReader); var instance = new Method_id_472(); int row = 3; int[,] expected = { { 1, 2 }, { 3, 4 }, { 5, 6 } }; int[,] actual = instance.GenerateCoordinates(row); Assert.NotNull(actual); Assert.Equal(expected.GetLength(0), actual.GetLength(0)); Assert.Equal(expected.GetLength(1), actual.GetLength(1)); for (int i = 0; i < row; i++) { Assert.Equal(expected[i, 0], actual[i, 0]); Assert.Equal(expected[i, 1], actual[i, 1]); } } finally { Console.SetIn(originalConsoleIn); } }
+[Fact] public void GenerateCoordinatesThrowsFormatExceptionForInvalidIntegerInput() { var originalConsoleIn = Console.In; try { var stringReader = new StringReader("a 20"); Console.SetIn(stringReader); var instance = new Method_id_472(); int row = 1; Assert.Throws<FormatException>(() => instance.GenerateCoordinates(row)); } finally { Console.SetIn(originalConsoleIn); } }
+[Fact] public void GenerateCoordinatesThrowsFormatExceptionForSecondInvalidIntegerInput() { var originalConsoleIn = Console.In; try { var stringReader = new StringReader("10 b"); Console.SetIn(stringReader); var instance = new Method_id_472(); int row = 1; Assert.Throws<FormatException>(() => instance.GenerateCoordinates(row)); } finally { Console.SetIn(originalConsoleIn); } }
+[Fact] public void GenerateCoordinatesThrowsIndexOutOfRangeExceptionForInsufficientInputNumbers() { var originalConsoleIn = Console.In; try { var stringReader = new StringReader("10"); Console.SetIn(stringReader); var instance = new Method_id_472(); int row = 1; Assert.Throws<IndexOutOfRangeException>(() => instance.GenerateCoordinates(row)); } finally { Console.SetIn(originalConsoleIn); } }
+[Fact] public void GenerateCoordinatesHandlesInputWithExtraNumbers() { var originalConsoleIn = Console.In; try { var stringReader = new StringReader("10 20 30"); Console.SetIn(stringReader); var instance = new Method_id_472(); int row = 1; int[,] expected = { { 10, 20 } }; int[,] actual = instance.GenerateCoordinates(row); Assert.NotNull(actual); Assert.Equal(expected.GetLength(0), actual.GetLength(0)); Assert.Equal(expected.GetLength(1), actual.GetLength(1)); Assert.Equal(expected[0, 0], actual[0, 0]); Assert.Equal(expected[0, 1], actual[0, 1]); } finally { Console.SetIn(originalConsoleIn); } }
+
+    }
+}

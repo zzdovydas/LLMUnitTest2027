@@ -1,0 +1,18 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_135Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestMatrixDimensionValidInputSetsRowAndCol() { int row = 0; int col = 0; var originalIn = Console.In; var originalOut = Console.Out; try { Console.SetIn(new System.IO.StringReader("3\n4\n")); Console.SetOut(new System.IO.StringWriter()); Method_id_135.matrixDimension(ref row, ref col, 1); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } Assert.Equal(3, row); Assert.Equal(4, col); }
+[Fact] public void TestMatrixDimensionPrintsPrompts() { int row = 0; int col = 0; var originalIn = Console.In; var originalOut = Console.Out; var writer = new System.IO.StringWriter(); try { Console.SetIn(new System.IO.StringReader("2\n5\n")); Console.SetOut(writer); Method_id_135.matrixDimension(ref row, ref col, 2); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } string output = writer.ToString(); Assert.Contains("Enter the number of Rows for Matrix2", output); Assert.Contains("Enter the number of Columns for Matrix2", output); }
+[Fact] public void TestMatrixDimensionNonNumericRowThrowsFormatException() { int row = 0; int col = 0; var originalIn = Console.In; var originalOut = Console.Out; try { Console.SetIn(new System.IO.StringReader("abc\n4\n")); Console.SetOut(new System.IO.StringWriter()); Assert.Throws<FormatException>(() => Method_id_135.matrixDimension(ref row, ref col, 1)); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestMatrixDimensionNonNumericColThrowsFormatException() { int row = 0; int col = 0; var originalIn = Console.In; var originalOut = Console.Out; try { Console.SetIn(new System.IO.StringReader("3\nxyz\n")); Console.SetOut(new System.IO.StringWriter()); Assert.Throws<FormatException>(() => Method_id_135.matrixDimension(ref row, ref col, 1)); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestMatrixDimensionOverflowRowThrowsOverflowException() { int row = 0; int col = 0; var originalIn = Console.In; var originalOut = Console.Out; try { Console.SetIn(new System.IO.StringReader("40000\n4\n")); Console.SetOut(new System.IO.StringWriter()); Assert.Throws<OverflowException>(() => Method_id_135.matrixDimension(ref row, ref col, 1)); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestMatrixDimensionOverflowColThrowsOverflowException() { int row = 0; int col = 0; var originalIn = Console.In; var originalOut = Console.Out; try { Console.SetIn(new System.IO.StringReader("3\n40000\n")); Console.SetOut(new System.IO.StringWriter()); Assert.Throws<OverflowException>(() => Method_id_135.matrixDimension(ref row, ref col, 1)); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestMatrixDimensionEmptyInputReturnsZeroThrowsArgumentNullException() { int row = 0; int col = 0; var originalIn = Console.In; var originalOut = Console.Out; try { Console.SetIn(new System.IO.StringReader("")); Console.SetOut(new System.IO.StringWriter()); Assert.Throws<ArgumentNullException>(() => Method_id_135.matrixDimension(ref row, ref col, 1)); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestMatrixDimensionNegativeValuesAreAccepted() { int row = 0; int col = 0; var originalIn = Console.In; var originalOut = Console.Out; try { Console.SetIn(new System.IO.StringReader("-2\n-7\n")); Console.SetOut(new System.IO.StringWriter()); Method_id_135.matrixDimension(ref row, ref col, 3); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } Assert.Equal(-2, row); Assert.Equal(-7, col); }
+
+    }
+}

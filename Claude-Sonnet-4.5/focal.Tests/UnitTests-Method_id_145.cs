@@ -1,0 +1,20 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_145Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestInputMatrixWithManualInputZero() { var input = new StringReader("0\n5\n10\n15\n20\n"); Console.SetIn(input); var output = new StringWriter(); Console.SetOut(output); int[,] matrix = new int[2, 2]; Method_id_145.InputMatrix(ref matrix); Assert.Equal(5, matrix[0, 0]); Assert.Equal(10, matrix[0, 1]); Assert.Equal(15, matrix[1, 0]); Assert.Equal(20, matrix[1, 1]); }
+[Fact] public void TestInputMatrixWithRandomGenerationOne() { var input = new StringReader("1\n"); Console.SetIn(input); var output = new StringWriter(); Console.SetOut(output); int[,] matrix = new int[2, 2]; Method_id_145.InputMatrix(ref matrix); Assert.InRange(matrix[0, 0], -9, 9); Assert.InRange(matrix[0, 1], -9, 9); Assert.InRange(matrix[1, 0], -9, 9); Assert.InRange(matrix[1, 1], -9, 9); }
+[Fact] public void TestInputMatrixWithSingleElementManual() { var input = new StringReader("0\n42\n"); Console.SetIn(input); var output = new StringWriter(); Console.SetOut(output); int[,] matrix = new int[1, 1]; Method_id_145.InputMatrix(ref matrix); Assert.Equal(42, matrix[0, 0]); }
+[Fact] public void TestInputMatrixWithSingleElementRandom() { var input = new StringReader("1\n"); Console.SetIn(input); var output = new StringWriter(); Console.SetOut(output); int[,] matrix = new int[1, 1]; Method_id_145.InputMatrix(ref matrix); Assert.InRange(matrix[0, 0], -9, 9); }
+[Fact] public void TestInputMatrixWithNegativeNumbersManual() { var input = new StringReader("0\n-5\n-10\n-15\n-20\n"); Console.SetIn(input); var output = new StringWriter(); Console.SetOut(output); int[,] matrix = new int[2, 2]; Method_id_145.InputMatrix(ref matrix); Assert.Equal(-5, matrix[0, 0]); Assert.Equal(-10, matrix[0, 1]); Assert.Equal(-15, matrix[1, 0]); Assert.Equal(-20, matrix[1, 1]); }
+[Fact] public void TestInputMatrixWithLargerMatrixManual() { var input = new StringReader("0\n1\n2\n3\n4\n5\n6\n7\n8\n9\n"); Console.SetIn(input); var output = new StringWriter(); Console.SetOut(output); int[,] matrix = new int[3, 3]; Method_id_145.InputMatrix(ref matrix); Assert.Equal(1, matrix[0, 0]); Assert.Equal(2, matrix[0, 1]); Assert.Equal(3, matrix[0, 2]); Assert.Equal(4, matrix[1, 0]); Assert.Equal(5, matrix[1, 1]); Assert.Equal(6, matrix[1, 2]); Assert.Equal(7, matrix[2, 0]); Assert.Equal(8, matrix[2, 1]); Assert.Equal(9, matrix[2, 2]); }
+[Fact] public void TestInputMatrixWithLargerMatrixRandom() { var input = new StringReader("1\n"); Console.SetIn(input); var output = new StringWriter(); Console.SetOut(output); int[,] matrix = new int[3, 3]; Method_id_145.InputMatrix(ref matrix); for (int i = 0; i < 3; i++) { for (int j = 0; j < 3; j++) { Assert.InRange(matrix[i, j], -9, 9); } } }
+[Fact] public void TestInputMatrixWithZeroValuesManual() { var input = new StringReader("0\n0\n0\n0\n0\n"); Console.SetIn(input); var output = new StringWriter(); Console.SetOut(output); int[,] matrix = new int[2, 2]; Method_id_145.InputMatrix(ref matrix); Assert.Equal(0, matrix[0, 0]); Assert.Equal(0, matrix[0, 1]); Assert.Equal(0, matrix[1, 0]); Assert.Equal(0, matrix[1, 1]); }
+[Fact] public void TestInputMatrixWithRectangularMatrixManual() { var input = new StringReader("0\n1\n2\n3\n4\n5\n6\n"); Console.SetIn(input); var output = new StringWriter(); Console.SetOut(output); int[,] matrix = new int[2, 3]; Method_id_145.InputMatrix(ref matrix); Assert.Equal(1, matrix[0, 0]); Assert.Equal(2, matrix[0, 1]); Assert.Equal(3, matrix[0, 2]); Assert.Equal(4, matrix[1, 0]); Assert.Equal(5, matrix[1, 1]); Assert.Equal(6, matrix[1, 2]); }
+[Fact] public void TestInputMatrixWithRectangularMatrixRandom() { var input = new StringReader("1\n"); Console.SetIn(input); var output = new StringWriter(); Console.SetOut(output); int[,] matrix = new int[2, 3]; Method_id_145.InputMatrix(ref matrix); for (int i = 0; i < 2; i++) { for (int j = 0; j < 3; j++) { Assert.InRange(matrix[i, j], -9, 9); } } }
+
+    }
+}

@@ -1,0 +1,18 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_255Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestFileDoesNotExistThrowsFileNotFoundException() { string nonExistentPath = "nonexistentfile12345.tmp"; Assert.Throws<System.IO.FileNotFoundException>(() => Method_id_255.ReadFileLineByLine(nonExistentPath)); }
+[Fact] public void TestEmptyFileReturnsEmptyArray() { string testFilePath = System.IO.Path.GetTempFileName(); try { System.IO.File.WriteAllText(testFilePath, ""); string[] result = Method_id_255.ReadFileLineByLine(testFilePath); Assert.Empty(result); } finally { if (System.IO.File.Exists(testFilePath)) { System.IO.File.Delete(testFilePath); } } }
+[Fact] public void TestFileWithOnlyCommentLinesReturnsEmptyArray() { string testFilePath = System.IO.Path.GetTempFileName(); try { string[] fileContent = { "# This is a comment", "#Another comment", "# Final comment" }; System.IO.File.WriteAllLines(testFilePath, fileContent); string[] result = Method_id_255.ReadFileLineByLine(testFilePath); Assert.Empty(result); } finally { if (System.IO.File.Exists(testFilePath)) { System.IO.File.Delete(testFilePath); } } }
+[Fact] public void TestFileWithOnlyEmptyLinesThrowsIndexOutOfRangeException() { string testFilePath = System.IO.Path.GetTempFileName(); try { string[] fileContent = { "", "", "" }; System.IO.File.WriteAllLines(testFilePath, fileContent); var ex = Xunit.Record.Exception(() => Method_id_255.ReadFileLineByLine(testFilePath)); Assert.IsType<System.IndexOutOfRangeException>(ex); } finally { if (System.IO.File.Exists(testFilePath)) { System.IO.File.Delete(testFilePath); } } }
+[Fact] public void TestFileWithMixedContentIncludingEmptyLineThrowsIndexOutOfRangeException() { string testFilePath = System.IO.Path.GetTempFileName(); try { string[] fileContent = { "Data line 1", "# A comment", "", "Data line 2" }; System.IO.File.WriteAllLines(testFilePath, fileContent); var ex = Xunit.Record.Exception(() => Method_id_255.ReadFileLineByLine(testFilePath)); Assert.IsType<System.IndexOutOfRangeException>(ex); } finally { if (System.IO.File.Exists(testFilePath)) { System.IO.File.Delete(testFilePath); } } }
+[Fact] public void TestFileWithSingleDataLineReturnsCorrectArray() { string testFilePath = System.IO.Path.GetTempFileName(); try { string[] fileContent = { "Single data line" }; System.IO.File.WriteAllLines(testFilePath, fileContent); string[] result = Method_id_255.ReadFileLineByLine(testFilePath); Assert.Single(result, "Single data line"); } finally { if (System.IO.File.Exists(testFilePath)) { System.IO.File.Delete(testFilePath); } } }
+[Fact] public void TestFileWithMultipleDataLinesNoCommentsReturnsCorrectArray() { string testFilePath = System.IO.Path.GetTempFileName(); try { string[] fileContent = { "First line", "Second line", "Third line" }; System.IO.File.WriteAllLines(testFilePath, fileContent); string[] expected = { "First line", "Second line", "Third line" }; string[] result = Method_id_255.ReadFileLineByLine(testFilePath); Assert.Equal(expected, result); } finally { if (System.IO.File.Exists(testFilePath)) { System.IO.File.Delete(testFilePath); } } }
+[Fact] public void TestFileWithMixedDataAndCommentLinesNoEmptyLinesReturnsCorrectArray() { string testFilePath = System.IO.Path.GetTempFileName(); try { string[] fileContent = { "# Start comment", "Actual data 1", "# Another comment", "Actual data 2", "# End comment" }; System.IO.File.WriteAllLines(testFilePath, fileContent); string[] expected = { "Actual data 1", "Actual data 2" }; string[] result = Method_id_255.ReadFileLineByLine(testFilePath); Assert.Equal(expected, result); } finally { if (System.IO.File.Exists(testFilePath)) { System.IO.File.Delete(testFilePath); } } }
+
+    }
+}

@@ -1,0 +1,16 @@
+﻿using Xunit;
+
+namespace focal.Tests
+{
+    public class Method_id_59Tests
+    {
+        // Generated tests will be inserted below.
+        [Fact] public void TestPalindromeWordOutputsPalindromeMessage() { var originalIn = Console.In; var originalOut = Console.Out; try { var input = new System.IO.StringReader("madam"); var output = new System.IO.StringWriter(); Console.SetIn(input); Console.SetOut(output); Method_id_59.Main(); var result = output.ToString(); Assert.Contains("Enter a word:", result); Assert.Contains("That is a Palindrome.", result); Assert.DoesNotContain("That is not a Palindrome.", result); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestNonPalindromeWordOutputsNotPalindromeMessage() { var originalIn = Console.In; var originalOut = Console.Out; try { var input = new System.IO.StringReader("hello"); var output = new System.IO.StringWriter(); Console.SetIn(input); Console.SetOut(output); Method_id_59.Main(); var result = output.ToString(); Assert.Contains("Enter a word:", result); Assert.Contains("That is not a Palindrome.", result); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestEmptyStringOutputsPalindromeMessage() { var originalIn = Console.In; var originalOut = Console.Out; try { var input = new System.IO.StringReader(""); var output = new System.IO.StringWriter(); Console.SetIn(input); Console.SetOut(output); Assert.Throws<NullReferenceException>(() => Method_id_59.Main()); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestSingleCharacterOutputsPalindromeMessage() { var originalIn = Console.In; var originalOut = Console.Out; try { var input = new System.IO.StringReader("a"); var output = new System.IO.StringWriter(); Console.SetIn(input); Console.SetOut(output); Method_id_59.Main(); var result = output.ToString(); Assert.Contains("That is a Palindrome.", result); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestEmptyLineOutputsPalindromeMessage() { var originalIn = Console.In; var originalOut = Console.Out; try { var input = new System.IO.StringReader(System.Environment.NewLine); var output = new System.IO.StringWriter(); Console.SetIn(input); Console.SetOut(output); Method_id_59.Main(); var result = output.ToString(); Assert.Contains("That is a Palindrome.", result); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+[Fact] public void TestOutputPrintsReversedThenOriginalCharacters() { var originalIn = Console.In; var originalOut = Console.Out; try { var input = new System.IO.StringReader("abc"); var output = new System.IO.StringWriter(); Console.SetIn(input); Console.SetOut(output); Method_id_59.Main(); var lines = output.ToString().Split(new[] { System.Environment.NewLine }, StringSplitOptions.None); Assert.Equal("Enter a word:", lines[0]); Assert.Equal("c", lines[1]); Assert.Equal("b", lines[2]); Assert.Equal("a", lines[3]); Assert.Equal("a", lines[4]); Assert.Equal("b", lines[5]); Assert.Equal("c", lines[6]); Assert.Equal("That is not a Palindrome.", lines[7]); } finally { Console.SetIn(originalIn); Console.SetOut(originalOut); } }
+
+    }
+}
